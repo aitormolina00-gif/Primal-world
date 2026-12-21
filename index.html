@@ -54,6 +54,9 @@ const previewRenderer=new THREE.WebGLRenderer({antialias:true});
 previewRenderer.setPixelRatio(Math.min(devicePixelRatio,2));
 previewRenderer.setSize(320,380);
 $('characterPreview').appendChild(previewRenderer.domElement);
+previewRenderer.domElement.style.position='relative';
+previewRenderer.domElement.style.inset='auto';
+previewRenderer.domElement.style.width='320px';
   let characterModel=null;
 let characterModels={};
 function loadCharacter(type){

@@ -27,7 +27,7 @@ button{font:inherit;background:var(--a);color:#10200a;border:0;border-radius:10p
 <button onclick="chooseCharacter('Hombre')">♂ HOMBRE</button>
 <button onclick="chooseCharacter('Mujer')">♀ MUJER</button>
 </div>
-
+<div id="characterPreview" style="width:320px;height:380px;max-width:90vw;background:#263a2c;border-radius:15px;overflow:hidden"></div>
 <p id="characterChoice">Todavía no has elegido personaje.</p>
 
 <button onclick="startIsland()">ENTRAR EN LA ISLA</button>
@@ -36,9 +36,59 @@ button{font:inherit;background:var(--a);color:#10200a;border:0;border-radius:10p
 <p style="font-size:12px;opacity:.85">WASD mover · Shift correr · Espacio saltar · Ratón mirar<br>E interactuar · F/clic atacar · H comer · Q arma · V cámara<br>Z fabricar lanza · X armadura · B construir (1/2/3 pieza, Tab material, R girar, clic colocar)<br>Táctil: joystick izquierdo, arrastra a la derecha para mirar</p>
 <button id="go">JUGAR</button><p style="font-size:12px;opacity:.8;margin-top:12px">Multijugador: inicia el servidor incluido y abre el juego desde la dirección del servidor.</p></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+ <script>
 const $=i=>document.getElementById(i),T=THREE,R=Math.random,PI=Math.PI,W=300,cl=(v,a,b)=>Math.max(a,Math.min(b,v)),Lm=c=>new T.MeshLambertMaterial({color:c}),touch='ontouchstart' in window;
-const ren=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'});ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.setSize(innerWidth,innerHeight);ren.outputEncoding=T.sRGBEncoding;ren.toneMapping=T.ACESFilmicToneMapping;ren.toneMappingExposure=1.12;ren.shadowMap.type=T.PCFSoftShadowMap;ren.shadowMap.enabled=true;document.body.appendChild(ren.domElement);
+const gltfLoader=new THREE.GLTFLoader();
+const previewScene=new THREE.Scene();
+previewScene.background=new THREE.Color(0x263a2c);
+
+const previewCamera=new THREE.PerspectiveCamera(35,320/380,0.1,100);
+previewCamera.position.set(0,0,5);
+previewCamera.lookAt(0,0,0);
+
+const previewLight=new THREE.HemisphereLight(0xffffff,0x444444,2);
+previewScene.add(previewLight);
+
+const previewRenderer=new THREE.WebGLRenderer({antialias:true});
+previewRenderer.setPixelRatio(Math.min(devicePixelRatio,2));
+previewRenderer.setSize(320,380);
+$('characterPreview').appendChild(previewRenderer.domElement);
+  let characterModel=null;
+let characterModels={};
+function loadCharacter(type){
+const file=type==='Hombre'?'marcus-idle.glb':'elena-idle.glb';
+if(characterModels[type]){
+showCharacter(type);
+return;
+}
+gltfLoader.load(file,gltf=>{
+characterModels[type]=gltf.scene;
+showCharacter(type);
+},undefined,error=>{
+console.error('Error cargando personaje:',error);
+$('characterChoice').textContent='No se pudo cargar el modelo.';
+});
+}
+function showCharacter(type){
+if(characterModel)previewScene.remove(characterModel);
+
+characterModel=characterModels[type];
+const box=new T.Box3().setFromObject(characterModel);
+const size=box.getSize(new T.Vector3());
+const center=box.getCenter(new T.Vector3());
+
+characterModel.scale.setScalar(2.2/size.y);
+characterModel.position.set(
+-center.x*2.2/size.y,
+-center.y*2.2/size.y,
+-center.z*2.2/size.y
+);
+
+previewScene.add(characterModel);
+previewRenderer.render(previewScene,previewCamera);
+}
+  const ren=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'});ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.setSize(innerWidth,innerHeight);ren.outputEncoding=T.sRGBEncoding;ren.toneMapping=T.ACESFilmicToneMapping;ren.toneMappingExposure=1.12;ren.shadowMap.type=T.PCFSoftShadowMap;ren.shadowMap.enabled=true;document.body.appendChild(ren.domElement);
 const sc=new T.Scene(),cam=new T.PerspectiveCamera(70,innerWidth/innerHeight,.1,600);cam.rotation.order='YXZ';
 addEventListener('resize',()=>{ren.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()});
 sc.fog=new T.Fog(0x87b9e6,55,330);sc.background=new T.Color(0x87b9e6);
@@ -209,7 +259,11 @@ onmousedown=e=>{if(playing&&e.button==0&&(document.pointerLockElement||nl))A.atk
 onmousemove=e=>{if(playing&&(document.pointerLockElement||(nl&&e.buttons&1))){yaw-=e.movementX*.0025;pit=cl(pit-e.movementY*.0025,-1.3,1.3)}};
 $('go').onclick=()=>{connectMultiplayer();$('st').style.display='none';$('creator').style.display='flex'};
 let selectedCharacter='';
-function chooseCharacter(type){selectedCharacter=type;$('characterChoice').textContent='Personaje elegido: '+type}
+function chooseCharacter(type){
+selectedCharacter=type;
+$('characterChoice').textContent='Cargando personaje...';
+loadCharacter(type);
+}
 function startIsland(){if(!selectedCharacter){$('characterChoice').textContent='¡Primero elige HOMBRE o MUJER!';return}$('creator').style.display='none';playing=true;if(!touch)ren.domElement.requestPointerLock()}
  document.onpointerlockerror=()=>{nl=1};
 document.onpointerlockchange=()=>{if(!touch&&!nl&&document.pointerLockElement!=ren.domElement){playing=false;$('st').style.display='flex';$('go').textContent='CONTINUAR'}};

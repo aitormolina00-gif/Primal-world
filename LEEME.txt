@@ -1,0 +1,21 @@
+PRIMAL WORLD 3D ENHANCED
+
+Incluye:
+- Bosques con árboles de alturas y copas variables, ramas y grupos de hojas.
+- Dinosaurios con anatomía redondeada, colas segmentadas, ojos, patas y detalles por especie.
+- Sombras suavizadas, tone mapping y renderizado de alta densidad para pantallas de alta resolución.
+- Multijugador básico por WebSocket: otros jugadores aparecen como avatares en el mundo.
+
+Cómo arrancar el multijugador:
+1. Instala Node.js 18 o superior.
+2. Abre una terminal en esta carpeta.
+3. Ejecuta: npm install
+4. Ejecuta: npm start
+5. Abre http://localhost:2567 en el equipo servidor y sirve index.html desde un servidor web local.
+6. Para jugar desde otros equipos, sustituye la dirección del servidor WebSocket en index.html por la IP pública/LAN del servidor y configura HTTPS/WSS para despliegue público.
+
+IMPORTANTE:
+- Este proyecto es una mejora de un prototipo Three.js, no un juego AAA terminado.
+- El modo multijugador sincroniza posiciones y avatares; inventario, dinosaurios, combate, domesticación y construcción todavía se simulan localmente y no están sincronizados entre jugadores.
+- “4K” depende de la resolución de pantalla, GPU y navegador. El juego usa renderizado de alta densidad y sombras mejoradas, pero no fuerza 3840x2160 en pantallas que no lo soportan.
+- Para un multijugador público seguro hacen falta autenticación, validación de movimiento en servidor, persistencia, límites de frecuencia y despliegue HTTPS/WSS.

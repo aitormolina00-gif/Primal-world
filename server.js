@@ -10,6 +10,7 @@ let nextId = 1;
 wss.on('connection', ws=>{
   ws.id = String(nextId++);
   players.set(ws.id, {id:ws.id,x:0,z:0,yaw:0});
+ws.send(JSON.stringify({type:'welcome',id:ws.id}));
   ws.on('message', raw=>{
     let msg; try { msg=JSON.parse(raw.toString()); } catch { return; }
     if(msg.type==='move'){

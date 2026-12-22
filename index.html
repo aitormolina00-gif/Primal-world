@@ -77,7 +77,9 @@ $('characterPreview').style.zIndex='1';
 previewRenderer.domElement.style.width='320px';
   let characterModel=null;
 let characterModels={};
-let skinTone=0xf1c27d;
+let characterAnimations={};
+ let islandMixer=null; 
+  let skinTone=0xf1c27d;
 const skinTones=[
 0xf1c27d,
 0xd99b72,
@@ -100,6 +102,7 @@ return;
 }
 gltfLoader.load(file,gltf=>{
 characterModels[type]=gltf.scene;
+characterAnimations[type]=gltf.animations;
 showCharacter(type);
 },undefined,error=>{
 console.error('Error cargando personaje:',error);
@@ -324,7 +327,7 @@ for(const p of pcs)if(p.k==c.k&&Math.abs(p.cx-c.sx)<.1&&Math.abs(p.cz-c.sz)<.1&&
 inv[it]-=cost;const me=new T.Mesh(gB,m?mS2:mW);me.scale.set(c.hx,c.t-c.b,c.hz);me.position.set(c.sx,(c.b+c.t)/2,c.sz);me.castShadow=me.receiveShadow=true;sc.add(me);
 pcs.push({k:c.k,cx:c.sx,cz:c.sz,x0:c.sx-c.hx/2,x1:c.sx+c.hx/2,z0:c.sz-c.hz/2,z1:c.sz+c.hz/2,b:c.b,t:c.t});xp(1)}
 const cN=new T.Color(0x05081a),cD=new T.Color(0x87b9e6),cR=new T.Color(0x556068),cc=new T.Color();
-function upd(dt){netClock+=dt;if(socket&&socket.readyState===1&&netClock>.08){netClock=0;socket.send(JSON.stringify({type:'move',x:pl.x,z:pl.z,yaw:yaw}))}cdA-=dt;fcd-=dt;P.iv-=dt;upPl(dt);for(const o of ds.slice())aiD(o,dt);
+function upd(dt){netClock+=dt;if(socket&&socket.readyState===1&&netClock>.08){netClock=0;socket.send(JSON.stringify({type:'move',x:pl.x,z:pl.z,yaw:yaw}))}cdA-=dt;fcd-=dt;P.iv-=dt;upPl(dt);if(islandMixer)islandMixer.update(dt);for(const o of ds.slice())aiD(o,dt);
 tod+=dt/300;if(tod>=1){tod-=1;day++}const a=tod*2*PI,f=cl(Math.sin(a)*1.6+.4,0,1);
 rainT-=dt;if(rainT<0){rt=rt?0:(R()<.5?1:0);rainT=60+R()*90;if(rt)msg('Comienza la tormenta')}rain+=(rt-rain)*dt*.3;
 cc.copy(cN).lerp(cD,f).lerp(cR,rain*.6*Math.max(f,.3));sc.background.copy(cc);sc.fog.color.copy(cc);sc.fog.far=260-rain*150;sun.intensity=f*(1-rain*.5);hemi.intensity=.12+f*.55;
@@ -352,7 +355,7 @@ selectedCharacter=type;
 $('characterChoice').textContent='Cargando personaje...';
 loadCharacter(type);
 }
-function startIsland(){if(!selectedCharacter){$('characterChoice').textContent='¡Primero elige HOMBRE o MUJER!';return;}if(characterModel){previewScene.remove(characterModel);pb.add(characterModel);pb.visible=true;}$('creator').style.display='none';playing=true;v3=true;if(!touch)ren.domElement.requestPointerLock()}
+function startIsland(){if(!selectedCharacter){$('characterChoice').textContent='¡Primero elige HOMBRE o MUJER!';return;}if(characterModel){previewScene.remove(characterModel);pb.add(characterModel);pb.visible=true;islandMixer=new T.AnimationMixer(characterModel);if(characterAnimations[selectedCharacter]&&characterAnimations[selectedCharacter].length>0){islandMixer.clipAction(characterAnimations[selectedCharacter][0]).play();}}$('creator').style.display='none';playing=true;v3=true;if(!touch)ren.domElement.requestPointerLock()}
  document.onpointerlockerror=()=>{nl=1};
 document.onpointerlockchange=()=>{if(!touch&&!nl&&document.pointerLockElement!=ren.domElement){playing=false;$('st').style.display='flex';$('go').textContent='CONTINUAR'}};
 if(touch){const zl=document.createElement('div'),zr=document.createElement('div');zl.id='zl';zr.id='zr';document.body.append(zl,zr);let s=null,l=null;

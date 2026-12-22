@@ -351,7 +351,7 @@ selectedCharacter=type;
 $('characterChoice').textContent='Cargando personaje...';
 loadCharacter(type);
 }
-function startIsland(){if(!selectedCharacter){$('characterChoice').textContent='¡Primero elige HOMBRE o MUJER!';return;}if(characterModel){const islandCharacter=characterModel.clone(true);pb.add(islandCharacter);console.log('PERSONAJE AÑADIDO:',islandCharacter,'ESCALA:',islandCharacter.scale);pb.visible=true;islandCharacter.position.set(0,1.1,0);}$('creator').style.display='none';playing=true;if(!touch)ren.domElement.requestPointerLock()}
+function startIsland(){if(!selectedCharacter){$('characterChoice').textContent='¡Primero elige HOMBRE o MUJER!';return;}if(characterModel){const islandCharacter=characterModel.clone(true);pb.add(islandCharacter);console.log('PERSONAJE AÑADIDO:',islandCharacter,'ESCALA:',islandCharacter.scale);pb.visible=true;islandCharacter.position.set(0,1.1,0);}$('creator').style.display='none';playing=true;v3=true;if(!touch)ren.domElement.requestPointerLock()}
  document.onpointerlockerror=()=>{nl=1};
 document.onpointerlockchange=()=>{if(!touch&&!nl&&document.pointerLockElement!=ren.domElement){playing=false;$('st').style.display='flex';$('go').textContent='CONTINUAR'}};
 if(touch){const zl=document.createElement('div'),zr=document.createElement('div');zl.id='zl';zr.id='zr';document.body.append(zl,zr);let s=null,l=null;

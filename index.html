@@ -119,6 +119,20 @@ o.material.color.setHex(skinTone);
 
 previewRenderer.render(previewScene,previewCamera);
 }
+function setHairColor(index){
+if(!characterModel)return;
+
+let color=hairColors[index];
+
+characterModel.traverse(o=>{
+if(o.isMesh && (o.name==='Hair_SimpleParted' || o.name==='Hair_Long')){
+o.material=o.material.clone();
+o.material.color.setHex(color);
+}
+});
+
+previewRenderer.render(previewScene,previewCamera);
+}
   function showCharacter(type){
 if(characterModel)previewScene.remove(characterModel);
 

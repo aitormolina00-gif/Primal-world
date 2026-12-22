@@ -102,8 +102,9 @@ characterModel.position.set(
 
 previewScene.add(characterModel);
 characterModel.traverse(o=>{
-if(o.isMesh){
-console.log(o.name,o.material.name);
+if(o.isMesh && o.material.name==='MI_Superhero_Male'){
+o.material=o.material.clone();
+o.material.color.setHex(skinTone);
 }
 });
  characterModel.traverse(o=>{

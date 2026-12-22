@@ -80,7 +80,15 @@ function showCharacter(type){
 if(characterModel)previewScene.remove(characterModel);
 
 characterModel=characterModels[type];
-const box=new T.Box3().setFromObject(characterModel);
+let partes=[];
+characterModel.traverse(o=>{
+if(o.isMesh){
+let mats=Array.isArray(o.material)?o.material:[o.material];
+mats.forEach(m=>partes.push(o.name+': '+m.name));
+}
+});
+$('characterChoice').textContent=partes.join(' | ').slice(0,500);
+ const box=new T.Box3().setFromObject(characterModel);
 const size=box.getSize(new T.Vector3());
 const center=box.getCenter(new T.Vector3());
 

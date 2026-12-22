@@ -355,7 +355,7 @@ selectedCharacter=type;
 $('characterChoice').textContent='Cargando personaje...';
 loadCharacter(type);
 }
-function startIsland(){if(!selectedCharacter){$('characterChoice').textContent='¡Primero elige HOMBRE o MUJER!';return;}if(characterModel){previewScene.remove(characterModel);pb.add(characterModel);pb.visible=true;islandMixer=new T.AnimationMixer(characterModel);if(characterAnimations[selectedCharacter]&&characterAnimations[selectedCharacter].length>0){islandMixer.clipAction(characterAnimations[selectedCharacter][0]).play();}}$('creator').style.display='none';playing=true;v3=true;if(!touch)ren.domElement.requestPointerLock()}
+function startIsland(){if(!selectedCharacter){$('characterChoice').textContent='¡Primero elige HOMBRE o MUJER!';return;}if(characterModel){previewScene.remove(characterModel);pb.add(characterModel);characterModel.position.y+=1.1;pb.visible=true;islandMixer=new T.AnimationMixer(characterModel);if(characterAnimations[selectedCharacter]&&characterAnimations[selectedCharacter].length>0){islandMixer.clipAction(characterAnimations[selectedCharacter][0]).play();}}$('creator').style.display='none';playing=true;v3=true;if(!touch)ren.domElement.requestPointerLock()}
  document.onpointerlockerror=()=>{nl=1};
 document.onpointerlockchange=()=>{if(!touch&&!nl&&document.pointerLockElement!=ren.domElement){playing=false;$('st').style.display='flex';$('go').textContent='CONTINUAR'}};
 if(touch){const zl=document.createElement('div'),zr=document.createElement('div');zl.id='zl';zr.id='zr';document.body.append(zl,zr);let s=null,l=null;

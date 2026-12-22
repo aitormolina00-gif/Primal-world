@@ -152,7 +152,8 @@ mats.forEach(m=>partes.push(o.name+': '+m.name));
 $('characterChoice').textContent=partes.join(' | ').slice(0,500);
  const box=new T.Box3().setFromObject(characterModel);
 const size=box.getSize(new T.Vector3());
-const center=box.getCenter(new T.Vector3());
+characterModel.userData.islandScale=2.2/size.y;
+   const center=box.getCenter(new T.Vector3());
 
 characterModel.scale.setScalar(2.2/size.y);
 characterModel.position.set(

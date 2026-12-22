@@ -260,7 +260,7 @@ function spawnR(k){let x,z;do{x=(R()-.5)*W*1.7;z=(R()-.5)*W*1.7}while(H(x,z)<2||
 const pl=new T.Vector3(),P={hp:100,mh:100,hu:100,th:100,en:100,lv:1,xp:0,arm:0,spear:0,wep:0,vy:0,g:true,iv:0},inv={wood:0,stone:0,fiber:0,berry:0,meat:0};
 let SX,SZ;do{SX=(R()-.5)*W*1.6;SZ=(R()-.5)*W*1.6}while(H(SX,SZ)<2||H(SX,SZ)>3.5||Math.hypot(SX,SZ)<70);pl.set(SX,H(SX,SZ),SZ);
 for(const[k,n]of[['raptor',8],['trex',3],['trike',8],['bronto',4],['stego',7]])for(let i=0;i<n;i++)spawnR(k);
-let yaw=0,pit=-.2,v3=false,mount=null,bm=false,bk=0,br=false,playing=false,tod=.15,rain=0,rt=0,rainT=60,day=1,keys={},mvx=0,mvz=0,cdA=0,fcd=0,wt=0,cap=100,tmp=20,nl=0,last=performance.now();
+let yaw=0,pit=-.2,v3=true,mount=null,bm=false,bk=0,br=false,playing=false,tod=.15,rain=0,rt=0,rainT=60,day=1,keys={},mvx=0,mvz=0,cdA=0,fcd=0,wt=0,cap=100,tmp=20,nl=0,last=performance.now();
 const pb=new T.Group();pb.visible=false;sc.add(pb);
 const rg=new T.BufferGeometry(),rp=new Float32Array(1800);for(let i=0;i<600;i++){rp[i*3]=(R()-.5)*50;rp[i*3+1]=R()*25;rp[i*3+2]=(R()-.5)*50}
 rg.setAttribute('position',new T.BufferAttribute(rp,3));const rn=new T.Points(rg,new T.PointsMaterial({color:0xaaccff,size:.18}));rn.frustumCulled=false;rn.visible=false;sc.add(rn);

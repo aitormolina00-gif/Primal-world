@@ -29,7 +29,14 @@ button{font:inherit;background:var(--a);color:#10200a;border:0;border-radius:10p
 </div>
 <div id="characterPreview" style="width:320px;height:380px;max-width:90vw;background:#263a2c;border-radius:15px;overflow:hidden"></div>
 <p id="characterChoice">Todavía no has elegido personaje.</p>
-
+<p>ELIGE EL TONO DE PIEL</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">
+<button onclick="setSkinTone(0)">CLARO</button>
+<button onclick="setSkinTone(1)">BEIGE</button>
+<button onclick="setSkinTone(2)">MORENO</button>
+<button onclick="setSkinTone(3)">OSCURO</button>
+<button onclick="setSkinTone(4)">MUY OSCURO</button>
+</div>
 <button onclick="startIsland()">ENTRAR EN LA ISLA</button>
 </div>
  <div id="st"><h1>🦖 PRIMAL WORLD</h1><p>Sobrevive en una isla prehistórica.<br>Recolecta, noquea, domestica, monta y construye.</p>
@@ -84,7 +91,20 @@ console.error('Error cargando personaje:',error);
 $('characterChoice').textContent='No se pudo cargar el modelo.';
 });
 }
-function showCharacter(type){
+function setSkinTone(index){
+skinTone=skinTones[index];
+
+if(!characterModel)return;
+
+characterModel.traverse(o=>{
+if(o.isMesh && (o.material.name==='MI_Superhero_Male' || o.material.name==='MI_Superhero_Female')){
+o.material.color.setHex(skinTone);
+}
+});
+
+previewRenderer.render(previewScene,previewCamera);
+}
+  function showCharacter(type){
 if(characterModel)previewScene.remove(characterModel);
 
 characterModel=characterModels[type];

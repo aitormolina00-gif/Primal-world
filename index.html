@@ -106,6 +106,11 @@ if(o.isMesh){
 console.log(o.name,o.material.name);
 }
 });
+ characterModel.traverse(o=>{
+if(o.isMesh){
+console.log(o.name,o.material.name);
+}
+});
  previewRenderer.render(previewScene,previewCamera);
 }
   const ren=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'});ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.setSize(innerWidth,innerHeight);ren.outputEncoding=T.sRGBEncoding;ren.toneMapping=T.ACESFilmicToneMapping;ren.toneMappingExposure=1.12;ren.shadowMap.type=T.PCFSoftShadowMap;ren.shadowMap.enabled=true;document.body.appendChild(ren.domElement);

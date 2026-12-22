@@ -63,6 +63,13 @@ previewRenderer.domElement.style.width='320px';
   let characterModel=null;
 let characterModels={};
 let skinTone=0xf1c27d;
+const skinTones=[
+0xf1c27d,
+0xd99b72,
+0xb87550,
+0x805034,
+0x603c2b
+];
   function loadCharacter(type){
 const file=type==='Hombre'?'marcus-idle.glb':'elena-idle.glb';
 if(characterModels[type]){

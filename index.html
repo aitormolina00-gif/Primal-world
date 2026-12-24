@@ -228,9 +228,11 @@ trex:{n:'T-Rex',c:0x8a3b2a,s:1.7,hp:400,sp:9,d:45,host:1,aggro:40,tm:250,food:'m
 trike:{n:'Triceratops',c:0x5b7fa6,s:1.1,hp:220,sp:6,d:20,tm:120,food:'berry',tame:6,horn:1},
 bronto:{n:'Brontosaurio',c:0x6b8a6b,s:2,hp:500,sp:5,d:5,tm:300,food:'berry',tame:10,neck:1},
 stego:{n:'Estegosaurio',c:0xa57a3a,s:1,hp:200,sp:6,d:25,tm:100,food:'berry',tame:6,plates:1}};
-function mk(k){
+let raptorTemplate=null;gltfLoader.load('./velociraptor.glb',g=>{raptorTemplate=g.scene;raptorTemplate.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});for(const o of ds){if(o.k==='raptor'){o.g.clear();o.g.add(raptorTemplate.clone(true))}}console.log('Velociraptor 3D cargado')},undefined,e=>console.error('Error cargando velociraptor:',e));
+  function mk(k){
  const s=SP[k],L=s.s,g=new T.Group();
- const skin=new T.MeshStandardMaterial({color:s.c,roughness:.86}), belly=new T.MeshStandardMaterial({color:0xb6a17b,roughness:1}), eyeM=new T.MeshStandardMaterial({color:0xf4d56b,roughness:.35}), pupil=new T.MeshStandardMaterial({color:0x11110c,roughness:.2}), hornM=new T.MeshStandardMaterial({color:0xd9d0b8,roughness:.8});
+if(k==='raptor'&&raptorTemplate){g.add(raptorTemplate.clone(true));return g;}
+   const skin=new T.MeshStandardMaterial({color:s.c,roughness:.86}), belly=new T.MeshStandardMaterial({color:0xb6a17b,roughness:1}), eyeM=new T.MeshStandardMaterial({color:0xf4d56b,roughness:.35}), pupil=new T.MeshStandardMaterial({color:0x11110c,roughness:.2}), hornM=new T.MeshStandardMaterial({color:0xd9d0b8,roughness:.8});
  const sph=new T.SphereGeometry(1,16,12), cyl=new T.CylinderGeometry(.16,.23,1,8);
  const part=(geo,mat,x,y,z,sx,sy,sz,rx=0,ry=0,rz=0)=>{const m=new T.Mesh(geo,mat);m.position.set(x*L,y*L,z*L);m.scale.set(sx*L,sy*L,sz*L);m.rotation.set(rx,ry,rz);m.castShadow=true;m.receiveShadow=true;g.add(m);return m};
  // Torso, shoulder, belly and hips
